@@ -18,7 +18,7 @@ import os
 class theorySystematics(Module):
 	def __init__(self, filename, year=2016, isData=False,runNominal=False):
 		self.runNominal = runNominal
-		print("ACTIVATE: WeightsAndAssociatedSystematics")
+		print("ACTIVATE: theorySystematics")
 		self.year = year
 		if ((self.year =="2016APV") or (self.year =="2016")):
 			self.year_unc = "2016"
@@ -150,7 +150,7 @@ class theorySystematics(Module):
 class JetMassCorrections(Module):
 	def __init__(self, filename, year=2016, isData=False,runNominal=False):
 		self.runNominal = runNominal
-		print("ACTIVATE: WeightsAndAssociatedSystematics")
+		print("ACTIVATE: JetMassCorrections")
 		self.year = year
 		if ((self.year =="2016APV") or (self.year =="2016")):
 			self.year_unc = "2016"
@@ -188,7 +188,7 @@ class JetMassCorrections(Module):
 						   "jesHF_%sUp"%(self.year_unc), "jesHF_%sDown"%(self.year_unc),
 						   "jesRelativeBalUp","jesRelativeBalDown",
 						   "jesRelativeSample_%sUp"%(self.year_unc),"jesRelativeSample_%sDown"%(self.year_unc),
-						   "UnclustUp","UnclustDown"]
+						   "UnclustUp","UnclustDown","tesUp","tesDown"]
 	def beginJob(self):
 		pass
 

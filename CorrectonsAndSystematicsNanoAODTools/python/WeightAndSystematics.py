@@ -18,6 +18,11 @@ from ReweightNanoAOD.CorrectonsAndSystematicsNanoAODTools.CorrectionHelpers.Wand
 from correctionlib import _core
 import os 
 
+from ReweightNanoAOD.CorrectonsAndSystematicsNanoAODTools.theoryUncertainitiesAndpnetJetMassCorrections import theorySystematics
+from ReweightNanoAOD.CorrectonsAndSystematicsNanoAODTools.theoryUncertainitiesAndpnetJetMassCorrections import JetMassCorrections
+
+
+
 class WeightsAndAssociatedSystematics(Module):
 	def __init__(self, filename, year=2016, isData=False,runNominal=False):
 		self.runNominal = runNominal
@@ -25,8 +30,13 @@ class WeightsAndAssociatedSystematics(Module):
 		self.year = year
 		if ((self.year =="2016APV") or (self.year =="2016")):
 			self.year_unc = "2016"
+			if (self.year =="2016APV"):
+				self.year_ele = "2016preVFP"
+			elif (self.year =="2016"):
+				self.year_ele = "2016postVFP"
 		elif ((self.year =="2017") or (self.year =="2018")):
 			self.year_unc = year
+			self.year_ele = year
 		self.isMC =  not isData
 		self.isData = isData
 		self.filename = filename
@@ -89,7 +99,7 @@ class WeightsAndAssociatedSystematics(Module):
 						   "jesHF_%sUp"%(self.year_unc), "jesHF_%sDown"%(self.year_unc),
 						   "jesRelativeBalUp","jesRelativeBalDown",
 						   "jesRelativeSample_%sUp"%(self.year_unc),"jesRelativeSample_%sDown"%(self.year_unc),
-						   "UnclustUp","UnclustDown"]
+						   "UnclustUp","UnclustDown","tesUp","tesDown"]
 
 		#For AK4 btagging weights
 		if self.isMC:
@@ -190,6 +200,11 @@ class WeightsAndAssociatedSystematics(Module):
 			print(" Filename for JSON : ",self.filename," XS = ",self.XS," sumofgenwts = ",self.totalNumberOfEvents)
 			#1. Add the XS and Lumi Scaling for the event
 			self.out.branch("xsWeight","F")
+
+			#Store XS, lumi and SumOfGenWts Info for cross check
+			self.out.branch("xs","F")
+			self.out.branch("lhclumi","F")
+			self.out.branch("sumofgenwts","F")
 
 			#2. Add the Top gen level pt reweighting for TTbar Samples
 			self.out.branch("topptWeight","F")
@@ -318,7 +333,11 @@ class WeightsAndAssociatedSystematics(Module):
 
 	def analyze(self, event):
 		def getAK4coll(sys):
-			if (sys == "UnclustUp"):
+			if (sys == "tesUp"):
+				return event.ngood_JetstesUp, event.index_gJetstesUp
+			elif (sys == "tesDown"):
+				return event.ngood_JetstesDown, event.index_gJetstesDown
+			elif (sys == "UnclustUp"):
 				return event.ngood_JetsUnclustUp, event.index_gJetsUnclustUp
 			elif (sys == "UnclustDown"):
 				return event.ngood_JetsUnclustDown, event.index_gJetsUnclustDown
@@ -426,7 +445,11 @@ class WeightsAndAssociatedSystematics(Module):
 					return event.ngood_JetsjesRelativeSample_2018Down, event.index_gJetsjesRelativeSample_2018Down
 
 		def getAK8coll(sys):
-			if (sys == "UnclustUp"):
+			if (sys == "tesUp"):
+				return event.ngood_FatJetstesUp, event.index_gFatJetstesUp
+			elif (sys == "tesDown"):
+				return event.ngood_FatJetstesDown, event.index_gFatJetstesDown
+			elif (sys == "UnclustUp"):
 				return event.ngood_FatJetsUnclustUp, event.index_gFatJetsUnclustUp
 			elif (sys == "UnclustDown"):
 				return event.ngood_FatJetsUnclustDown, event.index_gFatJetsUnclustDown
@@ -534,7 +557,11 @@ class WeightsAndAssociatedSystematics(Module):
 					return event.ngood_FatJetsjesRelativeSample_2018Down, event.index_gFatJetsjesRelativeSample_2018Down
 
 		def getElectroncoll(sys):
-			if (sys == "UnclustUp"):
+			if (sys == "tesUp"):
+				return event.ngood_ElectronstesUp, event.index_gElectronstesUp
+			if (sys == "tesDown"):
+				return event.ngood_ElectronstesDown, event.index_gElectronstesDown
+			elif (sys == "UnclustUp"):
 				return event.ngood_ElectronsUnclustUp, event.index_gElectronsUnclustUp
 			elif (sys == "UnclustDown"):
 				return event.ngood_ElectronsUnclustDown, event.index_gElectronsUnclustDown
@@ -642,7 +669,11 @@ class WeightsAndAssociatedSystematics(Module):
 					return event.ngood_ElectronsjesRelativeSample_2018Down, event.index_gElectronsjesRelativeSample_2018Down
 
 		def getMuoncoll(sys):
-			if (sys == "UnclustUp"):
+			if ("tesUp"):
+				return event.ngood_MuonstesUp, event.index_gMuonstesUp
+			elif ("tesDown"):
+				return event.ngood_MuonstesDown, event.index_gMuonstesDown
+			elif (sys == "UnclustUp"):
 				return event.ngood_MuonsUnclustUp, event.index_gMuonsUnclustUp
 			elif (sys == "UnclustDown"):
 				return event.ngood_MuonsUnclustDown, event.index_gMuonsUnclustDown
@@ -750,7 +781,11 @@ class WeightsAndAssociatedSystematics(Module):
 					return event.ngood_MuonsjesRelativeSample_2018Down, event.index_gMuonsjesRelativeSample_2018Down
 
 		def getHPStaucoll(sys):
-			if (sys == "UnclustUp"):
+			if (sys == "tesUp"):
+				return event.ngood_TaustesUp, event.index_gTaustesUp
+			elif (sys == "tesDown"):
+				return event.ngood_TaustesDown, event.index_gTaustesDown				
+			elif (sys == "UnclustUp"):
 				return event.ngood_TausUnclustUp, event.index_gTausUnclustUp
 			elif (sys == "UnclustDown"):
 				return event.ngood_TausUnclustDown, event.index_gTausUnclustDown
@@ -858,7 +893,11 @@ class WeightsAndAssociatedSystematics(Module):
 					return event.ngood_TausjesRelativeSample_2018Down, event.index_gTausjesRelativeSample_2018Down
 
 		def getBoostedtaucoll(sys):
-			if (sys == "UnclustUp"):
+			if (sys == "tesUp"):
+				return event.ngood_boostedTaustesUp, event.index_gboostedTaustesUp
+			if (sys == "tesDown"):
+				return event.ngood_boostedTaustesDown, event.index_gboostedTaustesDown			
+			elif (sys == "UnclustUp"):
 				return event.ngood_boostedTausUnclustUp, event.index_gboostedTausUnclustUp
 			elif (sys == "UnclustDown"):
 				return event.ngood_boostedTausUnclustDown, event.index_gboostedTausUnclustDown
@@ -966,7 +1005,7 @@ class WeightsAndAssociatedSystematics(Module):
 					return event.ngood_boostedTausjesRelativeSample_2018Down, event.index_gboostedTausjesRelativeSample_2018Down
 
 		def getMETpt(sys):
-			if sys == "":
+			if ((sys == "") or (sys == "tesUp") or (sys == "tesDown")):
 				return event.METcorrected_pt
 			elif sys == "jesTotalUp":
 				return event.METcorrected_ptScaleUp
@@ -1076,7 +1115,7 @@ class WeightsAndAssociatedSystematics(Module):
 				return event.METcorrected_ptUnclustDown
 
 		def getjetpt(jet, sys):
-			if ((sys == "") or (sys == "UnclustUp") or (sys == "UnclustDown")):
+			if ((sys == "") or (sys == "UnclustUp") or (sys == "UnclustDown") or (sys == "tesUp") or (sys == "tesDown")):
 				return jet.pt_nom
 			elif sys == "jesTotalUp":
 				return jet.pt_jesTotalUp
@@ -1210,6 +1249,9 @@ class WeightsAndAssociatedSystematics(Module):
 		#1. Add the XS and Lumi Scaling for the event
 		xsWeight = (self.XS * self.LHCLumi * event.genWeight) / self.totalNumberOfEvents
 		self.out.fillBranch("xsWeight",xsWeight)
+		self.out.fillBranch("xs",self.xsInfo[self.filename]['XS'])
+		self.out.fillBranch("lhclumi",self.LHCLumi*1e-15)
+		self.out.fillBranch("sumofgenwts",self.totalNumberOfEvents)
 		#Add up down variations if any?
 
 		#2. Add the Top gen level pt reweighting for TTbar Samples
@@ -1380,17 +1422,17 @@ class WeightsAndAssociatedSystematics(Module):
 			#ele_eta = float(event.Electron_eta[event.index_gElectrons[0]])
 			#print ("channel = ",event.channel,"electron_pt = ",ele_pt,event.Electron_pt[event.index_gElectrons[0]],type(event.Electron_pt[event.index_gElectrons[0]]),"electron_eta = ",ele_eta,event.Electron_eta[event.index_gElectrons[0]])
 			###print ("channel = ",event.channel,"electron_pt = ",ElectronCollection[event.index_gElectrons[0]].pt,"electron_eta = ",ElectronCollection[event.index_gElectrons[0]].eta)
-			self.out.fillBranch("eleidWeight",self.evaluator_electronid.evaluate(self.year,"sf","Loose",ElectronCollection[event.index_gElectrons[0]].eta,ElectronCollection[event.index_gElectrons[0]].pt))
-			self.out.fillBranch("eleidWeightUp",self.evaluator_electronid.evaluate(self.year,"sfup","Loose",ElectronCollection[event.index_gElectrons[0]].eta,ElectronCollection[event.index_gElectrons[0]].pt))
-			self.out.fillBranch("eleidWeightDown",self.evaluator_electronid.evaluate(self.year,"sfdown","Loose",ElectronCollection[event.index_gElectrons[0]].eta,ElectronCollection[event.index_gElectrons[0]].pt))
+			self.out.fillBranch("eleidWeight",self.evaluator_electronid.evaluate(self.year_ele,"sf","Loose",ElectronCollection[event.index_gElectrons[0]].eta,ElectronCollection[event.index_gElectrons[0]].pt))
+			self.out.fillBranch("eleidWeightUp",self.evaluator_electronid.evaluate(self.year_ele,"sfup","Loose",ElectronCollection[event.index_gElectrons[0]].eta,ElectronCollection[event.index_gElectrons[0]].pt))
+			self.out.fillBranch("eleidWeightDown",self.evaluator_electronid.evaluate(self.year_ele,"sfdown","Loose",ElectronCollection[event.index_gElectrons[0]].eta,ElectronCollection[event.index_gElectrons[0]].pt))
 			if (ElectronCollection[event.index_gElectrons[0]].pt > 20):
-				self.out.fillBranch("elerecoWeight",self.evaluator_electronid.evaluate(self.year,"sf","RecoAbove20",ElectronCollection[event.index_gElectrons[0]].eta,ElectronCollection[event.index_gElectrons[0]].pt))
-				self.out.fillBranch("elerecoWeightUp",self.evaluator_electronid.evaluate(self.year,"sfup","RecoAbove20",ElectronCollection[event.index_gElectrons[0]].eta,ElectronCollection[event.index_gElectrons[0]].pt))
-				self.out.fillBranch("elerecoWeightDown",self.evaluator_electronid.evaluate(self.year,"sfdown","RecoAbove20",ElectronCollection[event.index_gElectrons[0]].eta,ElectronCollection[event.index_gElectrons[0]].pt))
+				self.out.fillBranch("elerecoWeight",self.evaluator_electronid.evaluate(self.year_ele,"sf","RecoAbove20",ElectronCollection[event.index_gElectrons[0]].eta,ElectronCollection[event.index_gElectrons[0]].pt))
+				self.out.fillBranch("elerecoWeightUp",self.evaluator_electronid.evaluate(self.year_ele,"sfup","RecoAbove20",ElectronCollection[event.index_gElectrons[0]].eta,ElectronCollection[event.index_gElectrons[0]].pt))
+				self.out.fillBranch("elerecoWeightDown",self.evaluator_electronid.evaluate(self.year_ele,"sfdown","RecoAbove20",ElectronCollection[event.index_gElectrons[0]].eta,ElectronCollection[event.index_gElectrons[0]].pt))
 			else:
-				self.out.fillBranch("elerecoWeight",self.evaluator_electronid.evaluate(self.year,"sf","RecoBelow20",ElectronCollection[event.index_gElectrons[0]].eta,ElectronCollection[event.index_gElectrons[0]].pt))
-				self.out.fillBranch("elerecoWeightUp",self.evaluator_electronid.evaluate(self.year,"sfup","RecoBelow20",ElectronCollection[event.index_gElectrons[0]].eta,ElectronCollection[event.index_gElectrons[0]].pt))
-				self.out.fillBranch("elerecoWeightDown",self.evaluator_electronid.evaluate(self.year,"sfdown","RecoBelow20",ElectronCollection[event.index_gElectrons[0]].eta,ElectronCollection[event.index_gElectrons[0]].pt))
+				self.out.fillBranch("elerecoWeight",self.evaluator_electronid.evaluate(self.year_ele,"sf","RecoBelow20",ElectronCollection[event.index_gElectrons[0]].eta,ElectronCollection[event.index_gElectrons[0]].pt))
+				self.out.fillBranch("elerecoWeightUp",self.evaluator_electronid.evaluate(self.year_ele,"sfup","RecoBelow20",ElectronCollection[event.index_gElectrons[0]].eta,ElectronCollection[event.index_gElectrons[0]].pt))
+				self.out.fillBranch("elerecoWeightDown",self.evaluator_electronid.evaluate(self.year_ele,"sfdown","RecoBelow20",ElectronCollection[event.index_gElectrons[0]].eta,ElectronCollection[event.index_gElectrons[0]].pt))
 
 		else:
 			self.out.fillBranch("eleidWeight",1.0)
@@ -1406,11 +1448,11 @@ class WeightsAndAssociatedSystematics(Module):
 					#ele_pt = event.Electron_pt[getElectroncoll(sys)[1][0]]
 					#ele_eta = event.Electron_eta[getElectroncoll(sys)[1][0]]
 					###print("For Electron channel sys =",sys,".....Ele pt = ",ElectronCollection[getElectroncoll(sys)[1][0]].pt,"...Ele eta = ",ElectronCollection[getElectroncoll(sys)[1][0]].eta)
-					self.out.fillBranch("eleidWeight%s"%(sys),self.evaluator_electronid.evaluate(self.year,"sf","Loose",ElectronCollection[getElectroncoll(sys)[1][0]].eta,ElectronCollection[getElectroncoll(sys)[1][0]].pt))
+					self.out.fillBranch("eleidWeight%s"%(sys),self.evaluator_electronid.evaluate(self.year_ele,"sf","Loose",ElectronCollection[getElectroncoll(sys)[1][0]].eta,ElectronCollection[getElectroncoll(sys)[1][0]].pt))
 					if (ElectronCollection[getElectroncoll(sys)[1][0]].pt > 20):
-						self.out.fillBranch("elerecoWeight%s"%(sys),self.evaluator_electronid.evaluate(self.year,"sf","RecoAbove20",ElectronCollection[getElectroncoll(sys)[1][0]].eta,ElectronCollection[getElectroncoll(sys)[1][0]].pt))
+						self.out.fillBranch("elerecoWeight%s"%(sys),self.evaluator_electronid.evaluate(self.year_ele,"sf","RecoAbove20",ElectronCollection[getElectroncoll(sys)[1][0]].eta,ElectronCollection[getElectroncoll(sys)[1][0]].pt))
 					else:
-						self.out.fillBranch("elerecoWeight%s"%(sys),self.evaluator_electronid.evaluate(self.year,"sf","RecoBelow20",ElectronCollection[getElectroncoll(sys)[1][0]].eta,ElectronCollection[getElectroncoll(sys)[1][0]].pt))					
+						self.out.fillBranch("elerecoWeight%s"%(sys),self.evaluator_electronid.evaluate(self.year_ele,"sf","RecoBelow20",ElectronCollection[getElectroncoll(sys)[1][0]].eta,ElectronCollection[getElectroncoll(sys)[1][0]].pt))					
 				else:
 					self.out.fillBranch("eleidWeight%s"%(sys),1.0)
 					self.out.fillBranch("elerecoWeight%s"%(sys),1.0)								
@@ -1605,7 +1647,11 @@ class WeightsAndAssociatedSystematics(Module):
 					self.out.fillBranch("pnetmass%s"%(sys),fatjets[getAK8coll(sys)[1][0]].particleNetLegacy_mass)
 
 					#Proceed with the rest of the branches
-					Fatjet_pnet_bbvsqcd = (fatjets[getAK8coll(sys)[1][0]].particleNetLegacy_Xbb)/(fatjets[getAK8coll(sys)[1][0]].particleNetLegacy_Xbb + fatjets[getAK8coll(sys)[1][0]].particleNetLegacy_QCD)
+					if ((fatjets[getAK8coll(sys)[1][0]].particleNetLegacy_Xbb + fatjets[getAK8coll(sys)[1][0]].particleNetLegacy_QCD)==0):
+						print ("There is a zero in the pnet AK8 discriminator : particleNetLegacy_Xbb = ",fatjets[getAK8coll(sys)[1][0]].particleNetLegacy_Xbb," particleNetLegacy_QCD = ",fatjets[getAK8coll(sys)[1][0]].particleNetLegacy_QCD," filling 0..")
+						Fatjet_pnet_bbvsqcd = 0
+					else:
+						Fatjet_pnet_bbvsqcd = (fatjets[getAK8coll(sys)[1][0]].particleNetLegacy_Xbb)/(fatjets[getAK8coll(sys)[1][0]].particleNetLegacy_Xbb + fatjets[getAK8coll(sys)[1][0]].particleNetLegacy_QCD)
 					self.out.fillBranch("Fatjet_pnet_bbvsqcd%s"%(sys),Fatjet_pnet_bbvsqcd)
 
 					if(Fatjet_pnet_bbvsqcd>self.pnetloose):
@@ -1669,11 +1715,15 @@ def call_postpoc(files):
 	if (search("Run", filename)):
 		print ("This is a ",args.year," Data file = ",filename)
 		mainModule = lambda: WeightsAndAssociatedSystematics(filename,args.year,True,args.runNominal)
+		theorySys = lambda: theorySystematics(filename,args.year,True,args.runNominal)
+		jetmassSys = lambda: JetMassCorrections(filename,args.year,True,args.runNominal)
 	else:
 		print ("This is a ",args.year," MC file = ", filename)
 		mainModule = lambda: WeightsAndAssociatedSystematics(filename,args.year,False,args.runNominal)
+		theorySys = lambda: theorySystematics(filename,args.year,False,args.runNominal)
+		jetmassSys = lambda: JetMassCorrections(filename,args.year,False,args.runNominal)
 	
-	p = PostProcessor(args.tempStore,[files], cut=None, branchsel=None,modules=[mainModule()], postfix="",noOut=False,outputbranchsel=None)
+	p = PostProcessor(args.tempStore,[files], cut=None, branchsel=None,modules=[mainModule(),theorySys(),jetmassSys()], postfix="",noOut=False,outputbranchsel=None)
 	p.run()
 	if not os.path.exists(outputDir):
 		os.makedirs(outputDir)	
@@ -1697,7 +1747,9 @@ if __name__ == "__main__":
 	#fnames = list(set(glob.glob(args.inputLocation + "/*.root"))-set(glob.glob(args.inputLocation + "/*MET*Run*.root"))) #making a list of input MC/DATA files
 	#Run the module for only MC files:
 	#fnames = list(set(glob.glob(args.inputLocation + "/*.root"))-set(glob.glob(args.inputLocation + "/*SingleMu_*.root"))-set(glob.glob(args.inputLocation + "/*MET*.root")))
-	fnames = glob.glob(args.inputLocation + "/*MET*.root")
+	#fnames = glob.glob(args.inputLocation + "/*Radion*.root") + glob.glob(args.inputLocation + "/*Gravi*.root")
+	#fnames = glob.glob(args.inputLocation + "/*Radion*.root") + glob.glob(args.inputLocation + "/*Graviton*.root")
+	fnames = glob.glob(args.inputLocation + "/*.root")
 
 	print("\n\n\n>>>>List of files processing\n")
 	print ([(nameStrip.strip().split('/')[-1]).split('.')[-2] for nameStrip in fnames])
