@@ -109,11 +109,14 @@ keys = entries.keys()
 #save_path = '/UserConfigs/2016'
 
 for name in keys:
-    if  name == "Data":
+    if (("Data" in name) or ("Run" in name) or ("run" in name) or ("MET" in name) or ("SingleMu" in name)):
+        print("Creating Data Config")
+    #if  name == "Data":
         with open('UserConfigs/'+args.year+'/'+name.replace("-","_")+'Config.py','w+') as file_out:
             print (string_out_data)
             file_out.write(string_out_data.format(refinedName=name.replace("-","_"),Name=name,jsonName=args.name,year=args.year))
     else:
+        print("Creating MC Config")
         with open('UserConfigs/'+args.year+'/'+name.replace("-","_")+'Config.py','w+') as file_out:
             file_out.write(string_out.format(refinedName=name.replace("-","_"),Name=name,jsonName=args.name,year=args.year))
 

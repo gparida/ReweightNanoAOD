@@ -10,10 +10,12 @@ def calculateHPStauIDWeight(self, theTree):
     dmlist = [0,1,2,10,11]
     if (theTree.boost==0):
         for i in range(theTree.ngood_Taus):
-            if((theTree.Tau_pt[theTree.index_gTaus[i]]<=140) and ((theTree.Tau_decayMode[theTree.index_gTaus[i]] in dmlist))):
-                HPStauIDWeight = HPStauIDWeight*self.evaluator.evaluate(theTree.Tau_pt[theTree.index_gTaus[i]],theTree.Tau_decayMode[theTree.index_gTaus[i]],theTree.Tau_genPartFlav[theTree.index_gTaus[i]],"Loose","VVLoose","nom","dm")
-            elif((theTree.Tau_pt[theTree.index_gTaus[i]]>140)):
-                HPStauIDWeight = HPStauIDWeight*self.evaluator.evaluate(theTree.Tau_pt[theTree.index_gTaus[i]],theTree.Tau_decayMode[theTree.index_gTaus[i]],theTree.Tau_genPartFlav[theTree.index_gTaus[i]],"Loose","VVLoose","nom","pt")           
+            #Date: 8 August, 2024. Checks for the weights to be only applied to genuine taus. (if (theTree.Tau_genPartIdx[theTree.index_gTaus[i]]>=0):)
+            if (theTree.Tau_genPartIdx[theTree.index_gTaus[i]]>=0):
+                if((theTree.Tau_pt[theTree.index_gTaus[i]]<=140) and ((theTree.Tau_decayMode[theTree.index_gTaus[i]] in dmlist))):
+                    HPStauIDWeight = HPStauIDWeight*self.evaluator.evaluate(theTree.Tau_pt[theTree.index_gTaus[i]],theTree.Tau_decayMode[theTree.index_gTaus[i]],theTree.Tau_genPartFlav[theTree.index_gTaus[i]],"Loose","VVLoose","nom","dm")
+                elif((theTree.Tau_pt[theTree.index_gTaus[i]]>140)):
+                    HPStauIDWeight = HPStauIDWeight*self.evaluator.evaluate(theTree.Tau_pt[theTree.index_gTaus[i]],theTree.Tau_decayMode[theTree.index_gTaus[i]],theTree.Tau_genPartFlav[theTree.index_gTaus[i]],"Loose","VVLoose","nom","pt")           
     self.value[0] = HPStauIDWeight
 
 def calculateHPStauIDWeight_Up(self, theTree, uncert):
@@ -21,10 +23,12 @@ def calculateHPStauIDWeight_Up(self, theTree, uncert):
     dmlist = [0,1,2,10,11]
     if (theTree.boost==0):
         for i in range(theTree.ngood_Taus):
-            if((theTree.Tau_pt[theTree.index_gTaus[i]]<=140) and ((theTree.Tau_decayMode[theTree.index_gTaus[i]] in dmlist))):
-                HPStauIDWeight_Up = HPStauIDWeight_Up*self.evaluator.evaluate(theTree.Tau_pt[theTree.index_gTaus[i]],theTree.Tau_decayMode[theTree.index_gTaus[i]],theTree.Tau_genPartFlav[theTree.index_gTaus[i]],"Loose","VVLoose","syst_alleras_up","dm")
-            elif((theTree.Tau_pt[theTree.index_gTaus[i]]>140)):
-                HPStauIDWeight_Up = HPStauIDWeight_Up*self.evaluator.evaluate(theTree.Tau_pt[theTree.index_gTaus[i]],theTree.Tau_decayMode[theTree.index_gTaus[i]],theTree.Tau_genPartFlav[theTree.index_gTaus[i]],"Loose","VVLoose","up","pt")
+            #Date: 8 August, 2024. Checks for the weights to be only applied to genuine taus. (if (theTree.Tau_genPartIdx[theTree.index_gTaus[i]]>=0):)
+            if (theTree.Tau_genPartIdx[theTree.index_gTaus[i]]>=0):
+                if((theTree.Tau_pt[theTree.index_gTaus[i]]<=140) and ((theTree.Tau_decayMode[theTree.index_gTaus[i]] in dmlist))):
+                    HPStauIDWeight_Up = HPStauIDWeight_Up*self.evaluator.evaluate(theTree.Tau_pt[theTree.index_gTaus[i]],theTree.Tau_decayMode[theTree.index_gTaus[i]],theTree.Tau_genPartFlav[theTree.index_gTaus[i]],"Loose","VVLoose","syst_alleras_up","dm")
+                elif((theTree.Tau_pt[theTree.index_gTaus[i]]>140)):
+                    HPStauIDWeight_Up = HPStauIDWeight_Up*self.evaluator.evaluate(theTree.Tau_pt[theTree.index_gTaus[i]],theTree.Tau_decayMode[theTree.index_gTaus[i]],theTree.Tau_genPartFlav[theTree.index_gTaus[i]],"Loose","VVLoose","up","pt")
     self.uncertaintyVariationArrays[uncert][0] = HPStauIDWeight_Up
 
 def calculateHPStauIDWeight_Down(self, theTree, uncert):
@@ -33,10 +37,12 @@ def calculateHPStauIDWeight_Down(self, theTree, uncert):
 
     if (theTree.boost==0):
         for i in range(theTree.ngood_Taus):
-            if((theTree.Tau_pt[theTree.index_gTaus[i]]<=140) and ((theTree.Tau_decayMode[theTree.index_gTaus[i]] in dmlist))):
-                HPStauIDWeight_Down = HPStauIDWeight_Down*self.evaluator.evaluate(theTree.Tau_pt[theTree.index_gTaus[i]],theTree.Tau_decayMode[theTree.index_gTaus[i]],theTree.Tau_genPartFlav[theTree.index_gTaus[i]],"Loose","VVLoose","syst_alleras_down","dm")
-            elif((theTree.Tau_pt[theTree.index_gTaus[i]]>140)):
-                HPStauIDWeight_Down = HPStauIDWeight_Down*self.evaluator.evaluate(theTree.Tau_pt[theTree.index_gTaus[i]],theTree.Tau_decayMode[theTree.index_gTaus[i]],theTree.Tau_genPartFlav[theTree.index_gTaus[i]],"Loose","VVLoose","down","pt")
+            #Date: 8 August, 2024. Checks for the weights to be only applied to genuine taus. (if (theTree.Tau_genPartIdx[theTree.index_gTaus[i]]>=0):)
+            if (theTree.Tau_genPartIdx[theTree.index_gTaus[i]]>=0):
+                if((theTree.Tau_pt[theTree.index_gTaus[i]]<=140) and ((theTree.Tau_decayMode[theTree.index_gTaus[i]] in dmlist))):
+                    HPStauIDWeight_Down = HPStauIDWeight_Down*self.evaluator.evaluate(theTree.Tau_pt[theTree.index_gTaus[i]],theTree.Tau_decayMode[theTree.index_gTaus[i]],theTree.Tau_genPartFlav[theTree.index_gTaus[i]],"Loose","VVLoose","syst_alleras_down","dm")
+                elif((theTree.Tau_pt[theTree.index_gTaus[i]]>140)):
+                    HPStauIDWeight_Down = HPStauIDWeight_Down*self.evaluator.evaluate(theTree.Tau_pt[theTree.index_gTaus[i]],theTree.Tau_decayMode[theTree.index_gTaus[i]],theTree.Tau_genPartFlav[theTree.index_gTaus[i]],"Loose","VVLoose","down","pt")
     self.uncertaintyVariationArrays[uncert][0] = HPStauIDWeight_Down
 
 

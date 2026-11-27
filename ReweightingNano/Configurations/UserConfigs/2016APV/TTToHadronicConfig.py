@@ -11,20 +11,22 @@ from Configurations.Weights.CrossSectionWeightingModule.CrossSectionWeight impor
 
 TTToHadronicConfig = ReweightConfiguration()
 TTToHadronicConfig.name = 'TTToHadronic'
-#QCD_Pt_15to30Config.jsonSampleFile = os.environ['CMSSW_BASE']+'/src/bbtautauAnalysisScripts/analysisCore/config/samples/2016APV_Samples.json'
 TTToHadronicConfig.jsonSampleFile = os.environ['CMSSW_BASE']+'/src/ReweightNanoAOD/MetaData/2016APV_Samples.json'
 
 with open(TTToHadronicConfig.jsonSampleFile,'r') as jsonFile:
     jsonInfo = json.load(jsonFile)
 theFile = ROOT.TFile(jsonInfo[TTToHadronicConfig.name]['file'])
-totalNumberOfEvents = theFile.cutflow.GetBinContent(1)
+
+
+#load the Sum of Gen Weights JSON
+with open(os.environ['CMSSW_BASE']+'/src/ReweightNanoAOD/MetaData/SumOfGenWeights/2016APV_weight.json','r') as wtjson:
+    wtInfo = json.load(wtjson)
+totalNumberOfEvents = wtInfo[TTToHadronicConfig.name]
+print("Sum of Gen Weight used in scaling = ",totalNumberOfEvents)
+
 theFile.Close()
 
 TTToHadronicConfig.inputFile = jsonInfo[TTToHadronicConfig.name]['file']
-#TTToHadronicConfig.inputFile_tt = jsonInfo[TTToHadronicConfig.name]['file_tt']
-#TTToHadronicConfig.inputFile_et = jsonInfo[TTToHadronicConfig.name]['file_et']
-#TTToHadronicConfig.inputFile_mt = jsonInfo[TTToHadronicConfig.name]['file_mt']
-
 
 crossSectionWeight.XS = jsonInfo[TTToHadronicConfig.name]['XS'] * 1e-12 #XS in pb
 crossSectionWeight.timePeriod = '2016APV'

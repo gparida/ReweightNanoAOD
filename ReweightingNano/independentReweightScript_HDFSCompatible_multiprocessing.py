@@ -195,7 +195,8 @@ def reweight_multiprocessing(configFile):
         print("Now we move the temporary file back to the original location")
         #os.system("mv "+newFileName+" "+theConfig.inputFile)
         #os.system("hadoop fs -put -f "+newFileName+" "+theConfig.inputFile)
-        os.system("hadoop fs -moveFromLocal -f "+newFileName+" "+theConfig.inputFile[theConfig.inputFile.index("/store"):])
+        #os.system("hadoop fs -moveFromLocal -f "+newFileName+" "+theConfig.inputFile[theConfig.inputFile.index("/store"):])
+        os.system("mv "+newFileName+" "+theConfig.inputFile) #directly move since hadoop commands are not working
         del theConfig
 
 #*******IMPORTANT-NOTE***********

@@ -1,0 +1,40 @@
+
+import ROOT
+import os
+import json
+from .weightList import *
+
+from Configurations.ConfigDefinition import ReweightConfiguration
+from Configurations.Weights.CrossSectionWeightingModule.CrossSectionWeight import crossSectionWeight as crossSectionWeight
+#from Configurations.Weights.pileupWeightingModule.pileupWeight import pileupWeight_2017
+
+
+RadionTohhTohtatahbb_narrow_M_1200Config = ReweightConfiguration()
+RadionTohhTohtatahbb_narrow_M_1200Config.name = 'RadionTohhTohtatahbb_narrow_M-1200'
+RadionTohhTohtatahbb_narrow_M_1200Config.jsonSampleFile = os.environ['CMSSW_BASE']+'/src/ReweightNanoAOD/MetaData/2017_Samples.json'
+
+with open(RadionTohhTohtatahbb_narrow_M_1200Config.jsonSampleFile,'r') as jsonFile:
+    jsonInfo = json.load(jsonFile)
+theFile = ROOT.TFile(jsonInfo[RadionTohhTohtatahbb_narrow_M_1200Config.name]['file'])
+
+
+#load the Sum of Gen Weights JSON
+with open(os.environ['CMSSW_BASE']+'/src/ReweightNanoAOD/MetaData/SumOfGenWeights/2017_weight.json','r') as wtjson:
+    wtInfo = json.load(wtjson)
+totalNumberOfEvents = wtInfo[RadionTohhTohtatahbb_narrow_M_1200Config.name]
+print("Sum of Gen Weight used in scaling = ",totalNumberOfEvents)
+
+theFile.Close()
+
+RadionTohhTohtatahbb_narrow_M_1200Config.inputFile = jsonInfo[RadionTohhTohtatahbb_narrow_M_1200Config.name]['file']
+
+crossSectionWeight.XS = jsonInfo[RadionTohhTohtatahbb_narrow_M_1200Config.name]['XS'] * 1e-12 #XS in pb
+crossSectionWeight.timePeriod = '2017'
+crossSectionWeight.totalNumberOfEvents = totalNumberOfEvents
+try:
+    crossSectionWeight.forcedGenWeight = jsonInfo[RadionTohhTohtatahbb_narrow_M_1200Config.name]['forcedGenWeight']
+except KeyError:
+    crossSectionWeight.forcedGenWeight = None
+
+
+RadionTohhTohtatahbb_narrow_M_1200Config.listOfWeights = list

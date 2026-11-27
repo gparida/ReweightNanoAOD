@@ -11,20 +11,22 @@ from Configurations.Weights.CrossSectionWeightingModule.CrossSectionWeight impor
 
 ZZTo4LConfig = ReweightConfiguration()
 ZZTo4LConfig.name = 'ZZTo4L'
-#QCD_Pt_15to30Config.jsonSampleFile = os.environ['CMSSW_BASE']+'/src/bbtautauAnalysisScripts/analysisCore/config/samples/2016APV_Samples.json'
 ZZTo4LConfig.jsonSampleFile = os.environ['CMSSW_BASE']+'/src/ReweightNanoAOD/MetaData/2016APV_Samples.json'
 
 with open(ZZTo4LConfig.jsonSampleFile,'r') as jsonFile:
     jsonInfo = json.load(jsonFile)
 theFile = ROOT.TFile(jsonInfo[ZZTo4LConfig.name]['file'])
-totalNumberOfEvents = theFile.cutflow.GetBinContent(1)
+
+
+#load the Sum of Gen Weights JSON
+with open(os.environ['CMSSW_BASE']+'/src/ReweightNanoAOD/MetaData/SumOfGenWeights/2016APV_weight.json','r') as wtjson:
+    wtInfo = json.load(wtjson)
+totalNumberOfEvents = wtInfo[ZZTo4LConfig.name]
+print("Sum of Gen Weight used in scaling = ",totalNumberOfEvents)
+
 theFile.Close()
 
 ZZTo4LConfig.inputFile = jsonInfo[ZZTo4LConfig.name]['file']
-#ZZTo4LConfig.inputFile_tt = jsonInfo[ZZTo4LConfig.name]['file_tt']
-#ZZTo4LConfig.inputFile_et = jsonInfo[ZZTo4LConfig.name]['file_et']
-#ZZTo4LConfig.inputFile_mt = jsonInfo[ZZTo4LConfig.name]['file_mt']
-
 
 crossSectionWeight.XS = jsonInfo[ZZTo4LConfig.name]['XS'] * 1e-12 #XS in pb
 crossSectionWeight.timePeriod = '2016APV'

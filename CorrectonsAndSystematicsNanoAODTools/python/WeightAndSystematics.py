@@ -20,6 +20,7 @@ import os
 
 from ReweightNanoAOD.CorrectonsAndSystematicsNanoAODTools.theoryUncertainitiesAndpnetJetMassCorrections import theorySystematics
 from ReweightNanoAOD.CorrectonsAndSystematicsNanoAODTools.theoryUncertainitiesAndpnetJetMassCorrections import JetMassCorrections
+from ReweightNanoAOD.CorrectonsAndSystematicsNanoAODTools.boostedTauIDWeightsandUncertianities import boostedtauIDWeightandUncertainities
 
 
 
@@ -1717,13 +1718,15 @@ def call_postpoc(files):
 		mainModule = lambda: WeightsAndAssociatedSystematics(filename,args.year,True,args.runNominal)
 		theorySys = lambda: theorySystematics(filename,args.year,True,args.runNominal)
 		jetmassSys = lambda: JetMassCorrections(filename,args.year,True,args.runNominal)
+		boostedTausys = lambda: boostedtauIDWeightandUncertainities(filename,args.year,True,args.runNominal)
 	else:
 		print ("This is a ",args.year," MC file = ", filename)
 		mainModule = lambda: WeightsAndAssociatedSystematics(filename,args.year,False,args.runNominal)
 		theorySys = lambda: theorySystematics(filename,args.year,False,args.runNominal)
 		jetmassSys = lambda: JetMassCorrections(filename,args.year,False,args.runNominal)
+		boostedTausys = lambda: boostedtauIDWeightandUncertainities(filename,args.year,False,args.runNominal)
 	
-	p = PostProcessor(args.tempStore,[files], cut=None, branchsel=None,modules=[mainModule(),theorySys(),jetmassSys()], postfix="",noOut=False,outputbranchsel=None)
+	p = PostProcessor(args.tempStore,[files], cut=None, branchsel=None,modules=[mainModule(),theorySys(),jetmassSys(),boostedTausys()], postfix="",noOut=False,outputbranchsel=None)
 	p.run()
 	if not os.path.exists(outputDir):
 		os.makedirs(outputDir)	

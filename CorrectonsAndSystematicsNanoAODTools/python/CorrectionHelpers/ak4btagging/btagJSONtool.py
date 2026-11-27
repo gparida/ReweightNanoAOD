@@ -117,7 +117,7 @@ class BTagWeightTool:
 				self.effmaps = effmaps
 
 		def getjetpt(self, jet, sys):
-			if ((sys == "") or (sys == "UnclustUp") or (sys == "UnclustDown")):
+			if ((sys == "") or (sys == "UnclustUp") or (sys == "UnclustDown") or (sys == "tesUp") or (sys == "tesDown")):
 				return jet.pt_nom
 			elif sys == "jesTotalUp":
 				return jet.pt_jesTotalUp

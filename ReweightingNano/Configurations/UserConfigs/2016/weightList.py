@@ -1,8 +1,15 @@
 from Configurations.ConfigDefinition import ReweightConfiguration
 from Configurations.Weights.CrossSectionWeightingModule.CrossSectionWeight import crossSectionWeight as crossSectionWeight
 from Configurations.Weights.pileupWeightingModule.pileupWeight import pileupWeight_2016
-#from Configurations.Weights.TauIDModule.TauIDWeight import tauIDWeight_2016 as tauIDWeight
-from Configurations.Weights.TriggerSFModule.triggerWeight import triggerWeight_2016
-from Configurations.Weights.BtagWeightingModule.bTagweighting import btagWeight_2016
 
+#Adding new weights
+from Configurations.Weights.ElectronIDWeightingModule.electronIDWeight import electronIDWeight_2016
+from Configurations.Weights.ElectronRecoWeightingModule.electronRecoWeight import electronRecoWeight_2016
+from Configurations.Weights.MuonIDWeightingModule.muonIDWeight import muonIDWeight_2016
+from Configurations.Weights.MuonIsoWeightingModule.muonIsoWeight import muonIsoWeight_2016
+from Configurations.Weights.TriggerWeightingModule.triggerWeight import triggerWeight_2016
+from Configurations.Weights.HPStauIDWeightingModule.HPStauIDWeight import HPStauIDWeight_2016
+
+
+#list=[crossSectionWeight,pileupWeight_2016,triggerWeight_2016,electronIDWeight_2016,electronRecoWeight_2016,muonIDWeight_2016,muonIsoWeight_2016,HPStauIDWeight_2016]
 list=[crossSectionWeight,pileupWeight_2016]

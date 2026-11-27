@@ -4,11 +4,12 @@ import argparse
 import os
 
 def PruneBranches(theFileName,branchesToPrune):
-    pruneFile = ROOT.TFile(theFileName,"UPDATE")
+    pruneFile = ROOT.TFile(theFileName,"READ")
     #theTree = pruneFile.mt_Selected
 
     #newFile = ROOT.TFile("Temporary.root","RECREATE")
-    newFileName = theFileName[:theFileName.index(".root")] + "_temporary.root"
+    #newFileName = theFileName[:theFileName.index(".root")] + "_temporary.root"
+    newFileName ="/nfs_scratch/parida/ReweightFilesTempStoreBranchRemoval/"+theFileName[:theFileName.index(".root")].split("/")[-1] + "_temporary.root"
     print ("Temporary File name = ",newFileName)
     newFile = ROOT.TFile(newFileName,"RECREATE")
     alreadyGrabbedItems = []
@@ -26,4 +27,7 @@ def PruneBranches(theFileName,branchesToPrune):
             obj.Write()
             alreadyGrabbedItems.append(keyObj.GetName())
     newFile.Write()
+    print ("Moving the file back to the original location")
+    #os.system("mv "+newFileName+" "+theFileName)
+    #os.system("hadoop fs -moveFromLocal -f "+newFileName+" "+theFileName[theFileName.index("/store"):])
     os.system("mv "+newFileName+" "+theFileName)

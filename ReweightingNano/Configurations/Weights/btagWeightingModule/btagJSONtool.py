@@ -52,24 +52,30 @@ class BTagWeightTool:
         if year=="2016":
           if 'deepjetflavb' in tagger.lower():
             correctionJSON = jsonPath +'/2016postVFP_UL/btagging.json.gz'
-            effname = path +'/'+year+'/DeepJetFlavB_2016_eff_'+wp.upper()+'.root'
+            #effname = path +'/'+year+'/DeepJetFlavB_2016_eff_'+wp.upper()+'.root'
+            #effname = path +'/'+'AK8ScoreOrderingFiles'+'/'+year+'/DeepJetFlavB_2016_eff_'+wp.upper()+'.root'
+            effname = path +'/'+'AK8PtOrdering_pt200_Files'+'/'+year+'/DeepJetFlavB_2016_eff_'+wp.upper()+'.root'
             
         if year=="2016APV":
           if 'deepjetflavb' in tagger.lower():
             correctionJSON = jsonPath +'/2016preVFP_UL/btagging.json.gz'
-            effname = path +'/'+year+'/DeepJetFlavB_2016APV_eff_'+wp.upper()+'.root'
-
+            #effname = path +'/'+year+'/DeepJetFlavB_2016APV_eff_'+wp.upper()+'.root'
+            #effname =  path +'/'+'AK8ScoreOrderingFiles'+'/'+year+'/DeepJetFlavB_2016APV_eff_'+wp.upper()+'.root'
+            effname =  path +'/'+'AK8PtOrdering_pt200_Files'+'/'+year+'/DeepJetFlavB_2016APV_eff_'+wp.upper()+'.root'
 
         elif year=="2017":
           if 'deepjetflavb' in tagger.lower():
             correctionJSON = jsonPath +'/2017_UL/btagging.json.gz'
-            effname = path +'/'+year+'/DeepJetFlavB_2017_eff_'+wp.upper()+'.root'
+            #effname = path +'/'+year+'/DeepJetFlavB_2017_eff_'+wp.upper()+'.root'
+            #effname = path +'/'+'AK8ScoreOrderingFiles'+'/'+year+'/DeepJetFlavB_2017_eff_'+wp.upper()+'.root'
+            effname = path +'/'+'AK8PtOrdering_pt200_Files'+'/'+year+'/DeepJetFlavB_2017_eff_'+wp.upper()+'.root'
  
         elif year=="2018":
           if 'deepjetflavb' in tagger.lower():
             correctionJSON = jsonPath +'/2018_UL/btagging.json.gz'
-            effname = path +'/'+year+'/DeepJetFlavB_2018_eff_'+wp.upper()+'.root'
- 
+            #effname = path +'/'+year+'/DeepJetFlavB_2018_eff_'+wp.upper()+'.root'
+            #effname =  path +'/'+'AK8ScoreOrderingFiles'+'/'+year+'/DeepJetFlavB_2018_eff_'+wp.upper()+'.root'
+            effname =  path +'/'+'AK8PtOrdering_pt200_Files'+'/'+year+'/DeepJetFlavB_2018_eff_'+wp.upper()+'.root'
         # TAGGING WP
         self.evaluator = _core.CorrectionSet.from_file(correctionJSON)
         self.wpname = wp
@@ -124,15 +130,15 @@ class BTagWeightTool:
         tagged = self.tagged(jet)
         if tagged:
           weight = SF
-          print(">>"+self.wpname+"_tagged>>"+">>flav_ = "+str(flavor)+">>Pt_ = "+str(pt)+">>Eta_ = "+str(eta)+">>Weight_ = "+str(weight))
+          #print(">>"+self.wpname+"_tagged>>"+">>flav_ = "+str(flavor)+">>Pt_ = "+str(pt)+">>Eta_ = "+str(eta)+">>Weight_ = "+str(weight))
         else:
           eff = self.getEfficiency(pt,eta,flavor)
           if eff==1:
-            print ("Warning! BTagWeightTool.getSF: MC efficiency is 1 for pt=%s, eta=%s, flavor=%s, SF=%s"%(pt,eta,flavor,SF))
+            #print ("Warning! BTagWeightTool.getSF: MC efficiency is 1 for pt=%s, eta=%s, flavor=%s, SF=%s"%(pt,eta,flavor,SF))
             return 1
           else:
             weight = (1-SF*eff)/(1-eff)
-          print(">>"+self.wpname+"_NOTtagged>>"+">>flav_ = "+str(flavor)+">>Pt_ = "+str(pt)+">>Eta_ = "+str(eta)+">>Weight_ = "+str(weight))
+          #print(">>"+self.wpname+"_NOTtagged>>"+">>flav_ = "+str(flavor)+">>Pt_ = "+str(pt)+">>Eta_ = "+str(eta)+">>Weight_ = "+str(weight))
         return weight
         
     def getEfficiency(self,pt,eta,flavor):
@@ -154,7 +160,7 @@ class BTagWeightTool:
 
 def flavorToFLAV(flavor):
   """Help function to convert an integer flavor ID to a BTagEntry enum value."""
-#  return FLAV_B if abs(flavor)==5 else FLAV_C if abs(flavor) in [4,15] else FLAV_UDSG     
+  #return FLAV_B if abs(flavor)==5 else FLAV_C if abs(flavor) in [4,15] else FLAV_UDSG     
   return FLAV_B if abs(flavor)==5 else FLAV_C if abs(flavor)==4 else FLAV_UDSG       
 
   

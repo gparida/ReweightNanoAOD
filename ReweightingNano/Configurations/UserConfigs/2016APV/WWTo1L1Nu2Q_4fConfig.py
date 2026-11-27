@@ -11,20 +11,22 @@ from Configurations.Weights.CrossSectionWeightingModule.CrossSectionWeight impor
 
 WWTo1L1Nu2Q_4fConfig = ReweightConfiguration()
 WWTo1L1Nu2Q_4fConfig.name = 'WWTo1L1Nu2Q_4f'
-#QCD_Pt_15to30Config.jsonSampleFile = os.environ['CMSSW_BASE']+'/src/bbtautauAnalysisScripts/analysisCore/config/samples/2016APV_Samples.json'
 WWTo1L1Nu2Q_4fConfig.jsonSampleFile = os.environ['CMSSW_BASE']+'/src/ReweightNanoAOD/MetaData/2016APV_Samples.json'
 
 with open(WWTo1L1Nu2Q_4fConfig.jsonSampleFile,'r') as jsonFile:
     jsonInfo = json.load(jsonFile)
 theFile = ROOT.TFile(jsonInfo[WWTo1L1Nu2Q_4fConfig.name]['file'])
-totalNumberOfEvents = theFile.cutflow.GetBinContent(1)
+
+
+#load the Sum of Gen Weights JSON
+with open(os.environ['CMSSW_BASE']+'/src/ReweightNanoAOD/MetaData/SumOfGenWeights/2016APV_weight.json','r') as wtjson:
+    wtInfo = json.load(wtjson)
+totalNumberOfEvents = wtInfo[WWTo1L1Nu2Q_4fConfig.name]
+print("Sum of Gen Weight used in scaling = ",totalNumberOfEvents)
+
 theFile.Close()
 
 WWTo1L1Nu2Q_4fConfig.inputFile = jsonInfo[WWTo1L1Nu2Q_4fConfig.name]['file']
-#WWTo1L1Nu2Q_4fConfig.inputFile_tt = jsonInfo[WWTo1L1Nu2Q_4fConfig.name]['file_tt']
-#WWTo1L1Nu2Q_4fConfig.inputFile_et = jsonInfo[WWTo1L1Nu2Q_4fConfig.name]['file_et']
-#WWTo1L1Nu2Q_4fConfig.inputFile_mt = jsonInfo[WWTo1L1Nu2Q_4fConfig.name]['file_mt']
-
 
 crossSectionWeight.XS = jsonInfo[WWTo1L1Nu2Q_4fConfig.name]['XS'] * 1e-12 #XS in pb
 crossSectionWeight.timePeriod = '2016APV'

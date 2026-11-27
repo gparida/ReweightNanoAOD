@@ -6,6 +6,7 @@ from array import array
 class Weight():
     def __init__(self):
         self.name = ''
+        self.timePeriod = ''
         self.hasUpDownUncertainties = False
         self.value = array('f',[0])
         self.upValue = array('f',[0])
