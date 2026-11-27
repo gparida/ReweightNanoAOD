@@ -1,4 +1,3 @@
-
+# Compiled Python (regenerated automatically)
 *.pyc
-*.pdf
-*.pyc 
+__pycache__/
